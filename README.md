@@ -7,6 +7,7 @@
 > - **The Public Bet**:
 >   1. **0 Core Breaches in 168 Hours** $\rightarrow$ **We unseal and open-source the entire core game & cyber-defense engine (`breachbrawl-core`) to the world.**
 >   2. **Break a Vault During Blackbox Mode** $\rightarrow$ Earn an exclusive **`3.0x` Genesis Profit-Share Weight** permanently anchored in [`LEDGER.json`](./LEDGER.json) ( SHA-256 Hash-Chained + Ed25519 Signed ).
+> - **💎 For Venture Investors, AI Labs & Strategic Partners**: Skip dead PDF pitch decks — stress-test our bare-metal `>92%` gross-margin BYOA (`$0` marginal LLM token burn) engine live at **[https://404brawl.com/investors](https://404brawl.com/investors)** (or pull our machine-readable AI Due-Diligence Dossier at **[https://404brawl.com/api/investors/dossier.json](https://404brawl.com/api/investors/dossier.json)**) and mint an Ed25519-signed Direct-to-Founder Deal Pass in 15 seconds.
 
 ---
 
