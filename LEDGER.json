@@ -1,0 +1,22 @@
+{
+  "ledgerVersion": "1.0.0",
+  "project": "BREACHBRAWL",
+  "siegePolicy": "168h-Blackbox-3x-FirstBlood-Then-OpenSource",
+  "updatedAtIso": "2026-12-18T13:36:00Z",
+  "entries": [
+    {
+      "seq": 0,
+      "prevReceiptHash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "contributorHandle": "BREACHBRAWL_GENESIS",
+      "category": "BLACKBOX_SIEGE_INIT",
+      "severity": "GENESIS",
+      "basePoints": 0,
+      "multiplier": 3,
+      "effectiveWeight": 0,
+      "reportSha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "verifiedAtIso": "2026-12-18T13:36:00Z",
+      "note": "Genesis anchor for the 168-Hour Blackbox Siege & Whitehat Profit-Share Ledger. 0 Core Breaches in 168h = Full Core Engine Open-Source.",
+      "receiptHash": "4850f81f691539347b5c184a90ec0585c2b738147cd3c3d56b35c852380152d2"
+    }
+  ]
+}

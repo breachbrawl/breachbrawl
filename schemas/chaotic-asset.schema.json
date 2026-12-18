@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://breachbrawl.gg/schemas/chaotic-asset.schema.json",
+  "title": "ChaoticAssetJSON",
+  "description": "Unified deterministic 3D Voxel/Primitive + 100-Point Balanced Weapon/Avatar specification for BREACHBRAWL.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "kind", "name", "parts"],
+  "properties": {
+    "schemaVersion": { "const": "1.0" },
+    "kind": { "enum": ["avatar", "weapon"] },
+    "name": { "type": "string", "minLength": 1, "maxLength": 48 },
+    "loreTagline": { "type": "string", "maxLength": 140 },
+    "parts": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 128,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "shape", "position", "scale", "colorHex", "material"],
+        "properties": {
+          "id": { "type": "string", "maxLength": 32 },
+          "shape": { "enum": ["box", "sphere", "cylinder", "cone", "capsule", "torus"] },
+          "csgOp": { "enum": ["union", "subtract"], "default": "union" },
+          "socket": { "enum": ["root", "head", "right_hand", "left_hand", "back", "muzzle"] },
+          "position": {
+            "type": "array",
+            "items": { "type": "number", "minimum": -5, "maximum": 5 },
+            "minItems": 3,
+            "maxItems": 3
+          },
+          "rotation": {
+            "type": "array",
+            "items": { "type": "number", "minimum": -6.29, "maximum": 6.29 },
+            "minItems": 3,
+            "maxItems": 3
+          },
+          "scale": {
+            "type": "array",
+            "items": { "type": "number", "minimum": 0.04, "maximum": 4.0 },
+            "minItems": 3,
+            "maxItems": 3
+          },
+          "colorHex": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" },
+          "material": { "enum": ["matte_metal", "hazard_plastic", "neon_plasma", "rubber_slapstick", "obsidian_armor", "gold_chrome"] }
+        }
+      }
+    },
+    "vfx": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "trailStyle": { "enum": ["none", "sparks", "bubbles", "confetti", "acid_smoke", "pixel_fire"] },
+        "hitSoundArchetype": { "enum": ["rubber_chicken", "anvil_clang", "plunger_pop", "laser_pew", "bass_drop"] }
+      }
+    },
+    "weaponSpec": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["archetype", "baseDamage", "fireRate", "range", "aoeRadius", "knockback", "reloadCooldownSec"],
+      "properties": {
+        "archetype": { "enum": ["melee_sweep", "projectile", "aoe_trap", "slapstick_beam"] },
+        "baseDamage": { "type": "number", "minimum": 2, "maximum": 120 },
+        "fireRate": { "type": "number", "minimum": 0.25, "maximum": 12 },
+        "range": { "type": "number", "minimum": 1.5, "maximum": 42 },
+        "aoeRadius": { "type": "number", "minimum": 0, "maximum": 7.5 },
+        "knockback": { "type": "number", "minimum": 0, "maximum": 24 },
+        "reloadCooldownSec": { "type": "number", "minimum": 0, "maximum": 8 }
+      }
+    }
+  }
+}
